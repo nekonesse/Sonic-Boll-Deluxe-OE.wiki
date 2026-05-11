@@ -1,1 +1,1 @@
-Welcome to the Sonic-Boll-Deluxe-OE wiki!
+Welcome to the Sonic Boll Deluxe wiki!
