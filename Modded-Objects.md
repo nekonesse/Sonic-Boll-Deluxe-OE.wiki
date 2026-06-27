@@ -204,10 +204,11 @@ myprojectile.hspeed = 4*xsc
 This function works exactly like the ``sprite_add()`` function with the inclusion of a unique String Identifier as the second argument associated for the sprite that is added.
 
 Custom Sprites allow you to easily register sprites without needing a bunch of global variables and having to worry about memory leaks!
+
 To prevent memory issues, Custom Sprites that are registered will be automatically cleaned up behind the scenes when the room ends.
 Custom Sprites can also be fetched with other functions, so you dont always need a variable associated with the registered custom sprite, and this allows objects to fetch the same sprite as long as they have the correct Identifier associated with it!
 
-If you add a Custom Sprite
+If you add a Custom Sprite with an identifier that already exists, the old sprite will be removed from memory and replaced appropriately.
 
 Returns:
 > Sprite ID of the registered sprite
