@@ -29,6 +29,7 @@ Script Blocks have an optional Channel ID variable that can be changed in lemon,
 
 # Examples
 ## Custom Jumping Enemy
+This level script creates an enemy that jumps at the same time as the player.
 ```gml
 #define create
 child = instance_create(x,y,enemydummy)
