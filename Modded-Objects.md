@@ -115,7 +115,7 @@ if (type==2) {
 ```
 
 ***
-# Edit Object Menu
+## Edit Object Menu
 ``editobjmenu``
 
 Ran when any property on the object's property dropdown is pressed.
@@ -151,13 +151,13 @@ global.cobjectreturn = "----"
 
 ***
 
-# Lemon Data
+## Lemon Data
 #define lemon_data
 
 Ran when the object is first registered in lemon (only if there's a lemon.ini), or when Custom Objects get reloaded with the console.
 Used for setting the default data values for each data slot you want to use.
 
-Use ``argument0`` to retrieve the slot that is being passed (0-12), ideally using a switch statement to add each slot you want. Other slots that are not manually defined are set to a blank string ``""`` by default.
+Use ``argument0`` to retrieve the slot that is being passed (0-12), ideally using a switch statement to add each slot you want. Unused slots that are not defined are set to a blank string ``""`` by default.
 
 ***
 Example:
@@ -171,3 +171,27 @@ switch(argument0) {
 ```
 ***
 
+## Hit Block
+``#define hitblock``
+
+Ran when the block is bumped.
+Only usable if the modded object's object type is set to ``hittable`` in ``#define object_type``. (refer to the Object Type event near the top)
+
+***
+
+# Functions related to Modded Objects
+There are some functions available for using and creating modded objects easier. These can be ran outside and inside of modded objects.
+
+## Create Custom Object
+``create_custom_object(x,y,objid)``
+This function can create a custom object of a specific type at the specified location.
+It acts very similarly to ``instance_create(x,y,obj)`` but instead of an object index, the Unique Identifier for the Modded Object (folder name) should be passed as a string instead.
+
+Returns:
+> Object ID of the created object.
+
+Example:
+```gml
+myprojectile = create_custom_object(x+8,y+8,"CustomObjectsCustomProjectile")
+myprojectile.hspeed = 4*xsc
+```
