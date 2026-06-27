@@ -151,3 +151,23 @@ global.cobjectreturn = "----"
 
 ***
 
+# Lemon Data
+#define lemon_data
+
+Ran when the object is first registered in lemon (only if there's a lemon.ini), or when Custom Objects get reloaded with the console.
+Used for setting the default data values for each data slot you want to use.
+
+Use ``argument0`` to retrieve the slot that is being passed (0-12), ideally using a switch statement to add each slot you want. Other slots that are not manually defined are set to a blank string ``""`` by default.
+
+***
+Example:
+```gml
+#define lemon_data
+switch(argument0) {
+	case 1: global.cobjectreturn = "0" break;
+	case 2: global.cobjectreturn = 0 break;
+	case 3: global.cobjectreturn = true break;
+}
+```
+***
+
