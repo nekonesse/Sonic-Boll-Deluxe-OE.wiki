@@ -8,7 +8,7 @@ Most extensions are enabled by default, but you can easily disable them in the M
 # Extension Events
 
 ## Data
-```#define data```
+``#define data``
 This is used to set the display name and description of the extension inside of the Mod Loader menu.
 To set the display name, you must set a variable called ``name`` to a string.
 To set the description you must set a variable called ``desc`` to a string.
