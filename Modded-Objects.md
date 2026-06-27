@@ -1,4 +1,4 @@
-Modded Objects are a new mod type added in 2.1.6! These allow you to make fully custom objects that you can place and configure in the level editor like any other!
+Modded Objects are a new mod type added in 2.1.6. These allow you to make fully custom objects that you can place and configure in the level editor like any other!
 To install modded objects, make sure they are placed within the ``SBDX_mods/objects/`` directory.
 To access modded objects in the level editor, you can simply click on the 'Modded' tab at the bottom next to the other objects!
 
