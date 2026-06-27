@@ -27,7 +27,8 @@ Gets ran every frame during the level, and allows you to draw graphics on screen
 
 Script Blocks have an optional Channel ID variable that can be changed in lemon, when the configured Channel ID is activated via other means (say, a Signal Communicator or Button), this event will trigger during the duration that the Channel ID is active.
 
-### Jumping Enemy Example
+# Examples
+## Custom Jumping Enemy
 ```gml
 #define create
 child = instance_create(x,y,enemydummy)
