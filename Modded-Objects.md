@@ -111,7 +111,8 @@ if (type==2) {
 	if i=="5" global.cobjectreturn = "Color: Purple";
 	else global.cobjectreturn = "Black";
 	exit;
-}```
+}
+```
 
 ***
 # Edit Object Menu
