@@ -7,6 +7,8 @@ In your new object folder, create an ``object.gml`` file and a ``lemon.ini`` fil
 
 Modded Objects work very similarly to Level Scripts, but with alot more possibilities. In the ``object.gml`` file, you can use #define to run new events that are ran both outside and inside the game. And the ``lemon.ini`` is used for registering your modded object to the Modded tab in the level editor, and configuring how your object should appear when selecting it from the Modded tab!
 
+Modded Objects also have a ``myobjdir`` variable by default that automatically points to their object folder! Very handy for easily registering new assets.
+
 # Modded Object Events
 ## Data
 ``#define data``
@@ -195,3 +197,47 @@ Example:
 myprojectile = create_custom_object(x+8,y+8,"CustomObjectsCustomProjectile")
 myprojectile.hspeed = 4*xsc
 ```
+
+## Add Custom Sprite
+``add_custom_sprite(fname,spritename,imgnumb,removeback,xorig,yorig)``
+
+This function works exactly like the ``sprite_add()`` function with the inclusion of a unique String Identifier as the second argument associated for the sprite that is added.
+
+Custom Sprites allow you to easily register sprites without needing a bunch of global variables and having to worry about memory leaks!
+To prevent memory issues, Custom Sprites that are registered will be automatically cleaned up behind the scenes when the room ends.
+Custom Sprites can also be fetched with other functions, so you dont always need a variable associated with the registered custom sprite, and this allows objects to fetch the same sprite as long as they have the correct Identifier associated with it!
+
+If you add a Custom Sprite
+
+Returns:
+> Sprite ID of the registered sprite
+
+Example:
+```gml
+if !(custom_sprite_exists("box")) {
+    sprite_index=add_custom_sprite(myobjdir+"box.png","box",0,0,0,0);
+} else {
+    sprite_index=get_custom_sprite("box")
+}
+```
+
+## Delete Custom Sprite
+``delete_custom_sprite(spritename)``
+Deletes the sprite associated with the identifier given, and removes it from the Custom Sprite registry.
+
+Returns: 
+> Boolean (Whether or not deletion was successful)
+
+## Get Custom Sprite
+``get_custom_sprite(spritename)``
+Fetches the Sprite ID associated with the identifier given.
+
+Returns:
+> Sprite ID, or spr_unknown if it fails to find a sprite
+
+## Custom Sprite Exists
+``custom_sprite_exists(spritename)``
+This function returns whether or not a sprite associated with the identifier has already been registered.
+
+Returns:
+> Boolean
