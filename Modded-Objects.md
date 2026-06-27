@@ -181,6 +181,29 @@ Only usable if the modded object's object type is set to ``hittable`` in ``#defi
 
 ***
 
+# Registering a Modded Object in Lemon
+If your custom object's folder contains a ``lemon.ini`` file, it will be registered in the level editor's Modded object tab. Allowing you to place it in the editor.
+
+This requires a bit of setup though:
+You must create a ``[lemon]`` section at the top of the INI file. 
+From there, you can add multiple variables relating to configuration of how the object should appear in Lemon.
+- ``displayname``
+ - The name that displays when you have the object selected.
+- ``description`` (optional)
+ - The description that displays when you hover the object. If not set, it will be completely blank.
+- ``palspritename``
+ - The file name of the 32x32 PNG image that should be used for the modded object's button in the tab and hotbar. If the image is not 32x32, it will be stretched to fit.
+- ``parent`` (optional)
+ - The Unique Identifier (folder name) of a Custom Object previously registered, they will show up as a family together in the editor's hotbar.
+
+Example ``lemon.ini``:
+```gml
+[lemon]
+displayname=Custom Object Test
+description=Testing the Description text
+palspritename=box
+```
+
 # Functions related to Modded Objects
 There are some functions available for using and creating modded objects easier. These can be ran outside and inside of modded objects.
 
