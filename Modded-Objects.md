@@ -19,13 +19,19 @@ Ran when the modded object is first registered on bootup, used for potentially r
 
 Used for configuring the base behavior of this modded object, This define should only contain a simple short string being anything from this list:
 - enemy
- - Inherits generic enemy logic and player interaction, like an Enemy Dummy object.
+   - Inherits generic enemy logic and player interaction, like an Enemy Dummy object.
 - collider
- - Becomes solid like a block. Players, Enemies, Projectiles, and other entities will collide with this.
+   - Becomes solid like a block. Players, Enemies, Projectiles, and other entities will collide with this.
+- phaser
+   - Becomes solid like a block, but only from the bottom. Players, Enemies, Projectiles, and other entities will collide with this.
+- barrier
+   - Similar to collider, but players cannot use climbing moves/teleport on it.
 - moving
- - Same as collider, but should be used instead ideally if your modded object can move. Entities will be carried accordingly when moved.
+   - Same as collider, but should be used instead ideally if your modded object can move. Entities will be carried accordingly when moved.
+- moving
+   - Same as phaser, but should be used instead ideally if your modded object can move. Entities will be carried accordingly when moved.
 - hittable
- - Acts like a generic bumpable block (i.e Brick or Item Box). Custom Hittables gain access to the ``#define hitblock`` event.
+   - Acts like a generic bumpable block (i.e Brick or Item Box). Custom Hittables gain access to the ``#define hitblock`` event.
 
 If the given string is not any of these, or the event simply is not registered. The modded object will have no custom properties, like a Static Dummy.
 ## Create
