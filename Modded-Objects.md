@@ -28,7 +28,7 @@ Used for configuring the base behavior of this modded object, This define should
    - Similar to collider, but players cannot use climbing moves/teleport on it.
 - moving
    - Same as collider, but should be used instead ideally if your modded object can move. Entities will be carried accordingly when moved.
-- moving
+- movingphaser
    - Same as phaser, but should be used instead ideally if your modded object can move. Entities will be carried accordingly when moved.
 - hittable
    - Acts like a generic bumpable block (i.e Brick or Item Box). Custom Hittables gain access to the ``#define hitblock`` event.
