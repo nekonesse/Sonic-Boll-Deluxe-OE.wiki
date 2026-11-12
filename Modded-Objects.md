@@ -19,7 +19,7 @@ Ran when the modded object is first registered on bootup, used for potentially r
 
 Used for configuring the base behavior of this modded object, This define should only contain a simple short string being anything from this list:
 - enemy
-   - Inherits generic enemy logic and player interaction, like an Enemy Dummy object.
+   - Inherits generic enemy logic and player interaction, like an Enemy Dummy object. Custom Enemies gain access to the ``#define carry_release`` event.
 - collider
    - Becomes solid like a block. Players, Enemies, Projectiles, and other entities will collide with this.
 - phaser
@@ -184,6 +184,14 @@ switch(argument0) {
 
 Ran when the block is bumped.
 Only usable if the modded object's object type is set to ``hittable`` in ``#define object_type``. (refer to the Object Type event near the top)
+
+***
+
+## Carry Release
+``#define carry_release``
+
+Ran when the enemy is thrown after being carried (if applicable)
+Only usable if the modded object's object type is set to ``enemy`` in ``#define object_type``. (refer to the Object Type event near the top)
 
 ***
 
