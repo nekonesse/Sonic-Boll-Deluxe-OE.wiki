@@ -20,7 +20,19 @@ Gets ran every frame during the level.
 ## Draw
 ``#define draw``
 
-Gets ran every frame during the level, and allows you to draw graphics on screen.
+## Level Initialization
+``#define level_init``
+
+Gets ran when the level first starts, but before important data gets initialized.
+(Runs before Start)
+
+## Level End
+``#define level_end``
+
+Gets ran when the level ends.
+
+IMPORTANT DISTINCTION:
+This does NOT get ran when the *room* ends (i.e quitting), only when the level is "completed" and the player moves onto the next level.
 
 ## Trigger
 ``#define trigger``
