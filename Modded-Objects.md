@@ -291,6 +291,8 @@ Returns:
 # Variables related to Modded Objects
 - ``myobjdir``
   - Locates the modded object's path in the mods folder, allowing you to easily import assets in the object's folder.
+- ``dont_deactivate``
+  - If ``true``, the modded object will not be deactivated offscreen.
 - ``carryable``
   - Defines whether or not the modded enemy can be carried. Only applicable if the modded object's type is ``enemy``.
 - ``nostomp``
