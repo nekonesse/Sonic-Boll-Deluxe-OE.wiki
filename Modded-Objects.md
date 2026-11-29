@@ -292,7 +292,7 @@ Returns:
 - ``myobjdir``
   - Locates the modded object's path in the mods folder, allowing you to easily import assets in the object's folder.
 - ``carryable``
-  - Defines whether or not the modded object can be carried. Only applicable if the modded object's type is ``enemy``.
+  - Defines whether or not the modded enemy can be carried. Only applicable if the modded object's type is ``enemy``.
 - ``nostomp``
   - The modded enemy cannot be killed by stomping, but will still bounce the player. Only applicable if the modded object's type is ``enemy``.
 - ``doesnthurt``
