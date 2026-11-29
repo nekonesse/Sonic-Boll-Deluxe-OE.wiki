@@ -19,7 +19,7 @@ Ran when the modded object is first registered on bootup, used for potentially r
 
 Used for configuring the base behavior of this modded object, This define should only contain a simple short string being anything from this list:
 - enemy
-   - Inherits generic enemy logic and player interaction, like an Enemy Dummy object. Custom Enemies gain access to the ``#define carry_release`` event.
+   - Inherits generic enemy logic and player interaction, like an Enemy Dummy object. Custom Enemies gain access to the ``#define on_carry`` and ``#define carry_release`` events if the ``carryable`` variable is ``true``.
 - collider
    - Becomes solid like a block. Players, Enemies, Projectiles, and other entities will collide with this.
 - phaser
@@ -187,11 +187,19 @@ Only usable if the modded object's object type is set to ``hittable`` in ``#defi
 
 ***
 
+## On Carry
+``#define on_carry``
+
+Ran when the enemy is picked up (if applicable)
+Only usable if the modded object's object type is set to ``enemy`` in ``#define object_type`` and the ``carryable`` variable is ``true``. (refer to the Object Type event near the top)
+
+***
+
 ## Carry Release
 ``#define carry_release``
 
 Ran when the enemy is thrown after being carried (if applicable)
-Only usable if the modded object's object type is set to ``enemy`` in ``#define object_type``. (refer to the Object Type event near the top)
+Only usable if the modded object's object type is set to ``enemy`` in ``#define object_type`` and the ``carryable`` variable is ``true``. (refer to the Object Type event near the top)
 
 ***
 
@@ -279,3 +287,13 @@ This function returns whether or not a sprite associated with the identifier has
 
 Returns:
 > Boolean
+
+# Variables related to Modded Objects
+- ``myobjdir``
+  - Locates the modded object's path in the mods folder, allowing you to easily import assets in the object's folder.
+- ``carryable``
+  - Defines whether or not the modded object can be carried. Only applicable if the modded object's type is ``enemy``.
+- ``nostomp``
+  - The modded enemy cannot be killed by stomping, but will still bounce the player. Only applicable if the modded object's type is ``enemy``.
+- ``doesnthurt``
+  - The modded enemy does not deal damage when collided with. Only applicable if the modded object's type is ``enemy``.
